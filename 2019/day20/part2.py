@@ -1,5 +1,7 @@
 from heapq import heappush, heappop
+import time
 
+now = time.time()
 
 maze = open(0).read().splitlines()
 portals = {}
@@ -65,3 +67,5 @@ while q:
         elif maze[np[0]][np[1]] != '.':
             continue
         heappush(q, (d + 1, l + delta, np))
+
+print(str(time.time() - now) + " sec")
